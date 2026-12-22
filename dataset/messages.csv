@@ -1,0 +1,20 @@
+
+message,label
+"Your bank account is blocked. Click this link immediately",scam
+"Congratulations! You won a free prize. Claim now",scam
+"Your KYC has expired. Update your details here",scam
+"Send your OTP to verify your account",scam
+"You have won a lottery. Pay processing fee",scam
+"Your package delivery failed. Click this link",scam
+"Your electricity connection will be disconnected. Pay now",scam
+"Urgent! Your account will be suspended. Verify now",scam
+"Your friend sent you a document",safe
+"Your class starts tomorrow at 10 AM",safe
+"Your appointment is confirmed",safe
+"Please call me when you are free",safe
+"Your order has been delivered",safe
+"Happy birthday! Have a wonderful day",safe
+"Meeting scheduled for Monday",safe
+"Your payment was successful",safe
+"Please submit your assignment tomorrow",safe
+"Thank you for your purchase",safe

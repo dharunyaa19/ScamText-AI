@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamText AI - Detection Result</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #0B0B0F;
+            color: #F5F3FF;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: #17141F;
+            border: 1px solid #49345F;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 0 25px rgba(147, 51, 234, 0.15);
+        }
+
+        h1 {
+            color: #C084FC;
+        }
+
+        .result {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+        .scam {
+    color: #FF4D6D;
+    text-shadow: 0 0 12px #FF4D6D;
+    animation: scamBlink 1s infinite;
+}
+
+@keyframes scamBlink {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 15px #FF4D6D;
+    }
+
+    50% {
+        opacity: 0.3;
+        text-shadow: 0 0 2px #FF4D6D;
+    }
+}
+
+        
+        
+
+        .safe {
+            color: #00E5A8;
+            text-shadow: 0 0 12px #00E5A8;
+        }
+
+        .risk {
+            font-size: 28px;
+            color: #38BDF8;
+            font-weight: bold;
+        }
+
+        .info {
+            background: #211632;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 18px;
+            text-align: left;
+            border: 1px solid #38264D;
+        }
+
+        .info h2 {
+            color: #C084FC;
+        }
+
+        .keyword {
+            display: inline-block;
+            background: #263B50;
+            color: #7DD3FC;
+            padding: 7px 12px;
+            border-radius: 7px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .link {
+            color: #FF6B81;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            background: #9333EA;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #A855F7;
+            transform: scale(1.04);
+        }
+
+        progress {
+            width: 100%;
+            height: 12px;
+            accent-color: #38BDF8;
+        }
+
+        .low {
+            color: #00E5A8;
+            font-weight: bold;
+        }
+
+        .medium {
+            color: #FACC15;
+            font-weight: bold;
+        }
+
+        .high {
+            color: #FF4D6D;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡️ ScamText AI</h1>
+    <p>AI-Powered Scam Message Detection</p>
+
+    <div class="result">
+        {% if result == "scam" %}
+            <span class="scam">⚠️ SCAM MESSAGE DETECTED</span>
+        {% else %}
+            <span class="safe">✅ SAFE MESSAGE</span>
+        {% endif %}
+    </div>
+
+    <div class="info">
+        <h2>📩 Analyzed Message</h2>
+        <p>{{ message }}</p>
+    </div>
+
+    <div class="info">
+        <h2>📊 Risk Score</h2>
+
+        <div class="risk">{{ risk_score }}%</div>
+
+        <progress max="100" value="{{ risk_score }}"></progress>
+
+        {% if risk_score <= 40 %}
+            <p class="low">🟢 LOW RISK</p>
+        {% elif risk_score <= 70 %}
+            <p class="medium">🟡 MEDIUM RISK</p>
+        {% else %}
+            <p class="high">🔴 HIGH RISK</p>
+        {% endif %}
+    </div>
+
+    <div class="info">
+        <h2>🔍 Suspicious Keywords</h2>
+
+        {% if detected_keywords %}
+            {% for keyword in detected_keywords %}
+                <span class="keyword">{{ keyword }}</span>
+            {% endfor %}
+        {% else %}
+            <p>No suspicious keywords found.</p>
+        {% endif %}
+    </div>
+
+    <div class="info">
+        <h2>🔗 Link Detection</h2>
+
+        {% if detected_links %}
+            {% for link in detected_links %}
+                <p class="link">{{ link }}</p>
+            {% endfor %}
+        {% else %}
+            <p class="low">No links detected.</p>
+        {% endif %}
+    </div>
+
+    <button onclick="window.location.href='/'">
+        ← Back to Home
+    </button>
+
+</div>
+
+</body>
+</html>

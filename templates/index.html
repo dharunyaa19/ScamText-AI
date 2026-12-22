@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamText AI | Smart Security</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0B0B0F;
+            color: #F5F3FF;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #15121F;
+            border: 1px solid #302442;
+            padding: 15px 22px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+
+        .header h1 {
+            color: #C084FC;
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            color: #A1A1AA;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .status {
+            background: #211632;
+            color: #D8B4FE;
+            border: 1px solid #7041A6;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* Dashboard */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: #17141F;
+            border: 1px solid #332344;
+            padding: 17px;
+            border-radius: 13px;
+        }
+
+        .stat-card h3 {
+            color: #A1A1AA;
+            font-size: 13px;
+            margin: 0 0 10px;
+        }
+
+        .stat-card h2 {
+            color: #C084FC;
+            font-size: 29px;
+            margin: 0;
+        }
+
+        /* Main Layout */
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .card {
+            background: #17141F;
+            border: 1px solid #332344;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            color: #D8B4FE;
+            font-size: 18px;
+            margin-top: 0;
+        }
+
+        /* Message Input */
+
+        textarea {
+            width: 100%;
+            height: 115px;
+            resize: vertical;
+            background: #0F0D16;
+            border: 1px solid #49345F;
+            border-radius: 9px;
+            padding: 14px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #C084FC;
+            box-shadow: 0 0 8px rgba(192,132,252,0.2);
+        }
+
+        textarea::placeholder {
+            color: #777080;
+        }
+
+        button {
+            background: #9333EA;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #A855F7;
+        }
+
+        .analyze-button {
+            width: 100%;
+        }
+
+        /* Detection Result */
+
+        .result {
+            text-align: center;
+            padding: 14px;
+            border-radius: 9px;
+            background: #211632;
+            border: 1px solid #49345F;
+        }
+
+        .result h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .scam-text {
+            color: #FB7185 !important;
+        }
+
+        .safe-text {
+            color: #4ADE80 !important;
+        }
+
+        /* Risk Score */
+
+        .risk-number {
+            color: #C084FC;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        progress {
+            width: 100%;
+            height: 13px;
+            accent-color: #A855F7;
+        }
+
+        .small-text {
+            color: #A1A1AA;
+            font-size: 12px;
+        }
+
+        /* Keywords */
+
+        .highlight {
+            display: inline-block;
+            background: #3B1E55;
+            color: #E9D5FF;
+            border: 1px solid #7541A1;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin: 4px;
+            font-size: 12px;
+        }
+
+        .detected-link {
+            color: #FB7185;
+            overflow-wrap: anywhere;
+            font-size: 13px;
+        }
+
+        .warning {
+            color: #FB7185;
+        }
+
+        .success {
+            color: #4ADE80;
+        }
+
+        /* History */
+
+        .history-card {
+            background: #17141F;
+            border: 1px solid #332344;
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 0;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .history-header h2 {
+            color: #D8B4FE;
+            margin: 0;
+        }
+
+        .download-button {
+            background: #6D28D9;
+            margin-top: 0;
+        }
+
+        .download-button:hover {
+            background: #7E22CE;
+        }
+
+        .clear-button {
+            background: #BE123C;
+        }
+
+        .clear-button:hover {
+            background: #9F1239;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        th {
+            background: #251A35;
+            color: #D8B4FE;
+            padding: 13px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #332344;
+            color: #E4E4E7;
+            font-size: 12px;
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
+
+        .history-scam {
+            color: #FB7185;
+            font-weight: bold;
+        }
+
+        .history-safe {
+            color: #4ADE80;
+            font-weight: bold;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #777080;
+            font-size: 11px;
+            margin-top: 18px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 750px) {
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+
+            body {
+                padding: 12px;
+            }
+
+            .card, .history-card {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div>
+            <h1>🛡️ ScamText AI</h1>
+            <div class="subtitle">
+                AI-POWERED SCAM MESSAGE DETECTION SYSTEM
+            </div>
+        </div>
+
+        <div class="status">
+            ● AI SECURITY SYSTEM
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>📊 Total Messages Analyzed</h3>
+            <h2>{{ total_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>🔍 Detection Engine</h3>
+            <h2>AI Model</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>🛡️ System Status</h3>
+            <h2>Active</h2>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-grid">
+
+        <!-- LEFT SECTION -->
+
+        <div>
+
+            <!-- MESSAGE INPUT -->
+
+            <div class="card">
+
+                <h2>✉️ Message Analysis</h2>
+
+                <form method="POST">
+
+                    <textarea
+                        name="message"
+                        placeholder="Paste your suspicious message here..."
+                        required>{{ message }}</textarea>
+
+                    <button type="submit" class="analyze-button">
+                        🔍 Analyze Message
+                    </button>
+                    <button type="button" onclick="document.querySelector('textarea').value = '';">
+    🗑️ Clear Message
+</button>
+
+                </form>
+
+            </div>
+
+
+            {% if result %}
+
+            <!-- DETECTION RESULT -->
+
+            <div class="card">
+
+                <h2>🚨 Detection Result</h2>
+
+                <div class="result">
+
+                    {% if result == "scam" %}
+
+                        <h2 class="scam-text">
+                            ⚠️ SCAM MESSAGE
+                        </h2>
+
+                    {% else %}
+
+                        <h2 class="safe-text">
+                            ✅ SAFE MESSAGE
+                        </h2>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK SCORE -->
+
+            <div class="card">
+
+                <h2>📊 Risk Score</h2>
+
+                <div class="risk-number">
+                    {{ risk_score }}%
+                </div>
+
+                <progress
+                    max="100"
+                    value="{{ risk_score }}">
+                </progress>
+
+                {% if risk_score <= 40 %}
+    <p style="color: #4ADE80; font-weight: bold;">
+        🟢 LOW RISK
+    </p>
+
+{% elif risk_score <= 70 %}
+    <p style="color: #FACC15; font-weight: bold;">
+        🟡 MEDIUM RISK
+    </p>
+
+{% else %}
+    <p style="color: #FB7185; font-weight: bold;">
+        🔴 HIGH RISK
+    </p>
+{% endif %}
+            <!-- KEYWORD DETECTION -->
+
+            <div class="card">
+
+                <h2>🔍 Suspicious Keywords</h2>
+
+                {% if detected_keywords %}
+
+                    {% for keyword in detected_keywords %}
+
+                        <span class="highlight">
+                            {{ keyword }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="small-text">
+                        No suspicious keywords found.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- LINK DETECTION -->
+
+            <div class="card">
+
+                <h2>🔗 Link Detection</h2>
+
+                {% if detected_links %}
+
+                    <h4 class="warning">
+                        ⚠️ Link Found
+                    </h4>
+
+                    {% for link in detected_links %}
+
+                        <p class="detected-link">
+                            {{ link }}
+                        </p>
+
+                    {% endfor %}
+
+                    <p class="small-text">
+                        Avoid clicking unknown or suspicious links.
+                    </p>
+
+                {% else %}
+
+                    <p class="success">
+                        ✅ No links detected.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+
+        <div>
+
+            <div class="card">
+
+                <h2>🛡️ Security Information</h2>
+
+                <p class="small-text">
+                    ScamText AI analyzes message content using
+                    a machine learning model to identify possible
+                    scam messages.
+                </p>
+
+                <p class="small-text">
+                    Suspicious keywords and links are also
+                    identified to help users review messages
+                    carefully.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>⚡ Features</h2>
+
+                <p class="success">✓ AI Scam Detection</p>
+                <p class="success">✓ Risk Score Analysis</p>
+                <p class="success">✓ Keyword Identification</p>
+                <p class="success">✓ Link Detection</p>
+                <p class="success">✓ Detection History</p>
+                <p class="success">✓ CSV Report Export</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DETECTION HISTORY -->
+
+    <div class="history-card">
+
+        <div class="history-header">
+
+            <h2>📜 Detection History</h2>
+
+            <a href="{{ url_for('download_report') }}">
+                <button type="button" class="download-button">
+                    📥 Download Report
+                </button>
+            </a>
+
+        </div>
+
+
+        {% if history %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Message</th>
+                        <th>Result</th>
+                        <th>Risk Score</th>
+                        <th>Date & Time</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in history %}
+
+                    <tr>
+
+                        <td>{{ item[0] }}</td>
+
+                        <td>
+
+                            {% if item[1] == "scam" %}
+
+                                <span class="history-scam">
+                                    SCAM
+                                </span>
+
+                            {% else %}
+
+                                <span class="history-safe">
+                                    SAFE
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ item[2] }}%</td>
+
+                        <td>{{ item[3] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <form
+            action="{{ url_for('clear_history') }}"
+            method="POST"
+            onsubmit="return confirm('Are you sure you want to clear all history?');">
+
+            <button type="submit" class="clear-button">
+                🗑️ Clear History
+            </button>
+
+        </form>
+
+
+        {% else %}
+
+            <p class="small-text">
+                No detection history available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        ScamText AI | Intelligent Message Security System
+    </div>
+
+</div>
+
+</body>
+</html>
