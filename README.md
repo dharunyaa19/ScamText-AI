@@ -84,19 +84,24 @@ To develop an AI-powered system that helps users identify suspicious messages an
 - Real-time scam alerts
 ## 📸 Project Screenshots
 
-### Home Page
+### 🏠 Home Page
 ![Home Page](Screenshots/home.png)
 
-### Scam Detection Result
+### 🚨 Scam Detection Result
 ![Scam Detection](Screenshots/scam-result.png)
 
-### Safe Message Result
+### ✅ Safe Message Result
 ![Safe Result](Screenshots/safe-result.png)
 
-### Detection History
+### 📊 Detection History
 ![Detection History](Screenshots/history.png)
+
+---
+
 ## 👩‍💻 Developed By
 
+**Dharunya**  
+AI & Data Science Student
 **Dharunya**
 
 AI & Data Science Student
