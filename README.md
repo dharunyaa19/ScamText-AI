@@ -100,8 +100,6 @@ To develop an AI-powered system that helps users identify suspicious messages an
 
 ## 👩‍💻 Developed By
 
-**Dharunya**  
-AI & Data Science Student
 **Dharunya**
 
 AI & Data Science Student
